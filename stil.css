@@ -108,3 +108,34 @@ footer {
   border-radius: 8px;
   padding: 16px;
 }
+   #suzgec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background-color: #ffffff;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+#suzgec div {
+  flex: 1 1 180px;
+}
+
+#suzgec label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+
+#suzgec select,
+#suzgec input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+ 
