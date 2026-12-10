@@ -138,4 +138,28 @@ footer {
   border-radius: 4px;
   box-sizing: border-box;
 }
- 
+ #ilanlar li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.basvur-btn {
+  margin-top: 12px;
+  align-self: flex-start;
+}
+
+#secilen-ilan:not(:empty) {
+  background-color: var(--ana-acik);
+  border-left: 4px solid var(--ana);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  max-width: 500px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ana);
+  outline-offset: 2px;
+}
+

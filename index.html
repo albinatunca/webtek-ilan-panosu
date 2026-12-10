@@ -51,9 +51,11 @@
     </section>
 
 
-    <section id="basvuru-bolumu">
+        <section id="basvuru-bolumu">
       <h2>Başvuru Formu</h2>
+      <p id="secilen-ilan" role="status"></p>
       <form id="basvuru">
+        <input type="hidden" id="ilan-id" name="ilan-id">
         <div>
           <label for="ad-soyad">Ad soyad:</label>
           <input type="text" id="ad-soyad" name="ad-soyad" required>
@@ -94,6 +96,7 @@
       </form>
       <p id="basvuru-ileti" role="status"></p>
     </section>
+
   </main>
 
   <footer>

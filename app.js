@@ -10,6 +10,15 @@ function durum(tur, mesaj) {
   $("#durum").textContent = mesaj;
 }
 
+function ilanaBasvur(ilan) {
+  $("#ilan-id").value = ilan.id;
+  $("#ilgi-alani").value = ilan.alan;
+  $("#secilen-ilan").textContent = `Seçilen ilan: ${ilan.pozisyon} (${ilan.firma})`;
+  $("#basvuru-ileti").textContent = "";
+  $("#basvuru-bolumu").scrollIntoView({ behavior: "smooth" });
+  $("#ad-soyad").focus();
+}
+
 function kart(ilan) {
   const li = document.createElement("li");
   li.className = "kart";
@@ -28,7 +37,13 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const buton = document.createElement("button");
+  buton.type = "button";
+  buton.className = "basvur-btn";
+  buton.textContent = "Bu İlana Başvur";
+  buton.addEventListener("click", () => ilanaBasvur(ilan));
+
+  li.append(baslik, firma, bilgi, aciklama, buton);
   return li;
 }
 
