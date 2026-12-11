@@ -187,4 +187,43 @@ button.basvur {
 button.basvur.listede {
   background-color: #475569;
 }
+#liste-sayisi {
+  cursor: pointer;
+  user-select: none;
+}
+
+#liste-sayisi.aktif {
+  outline: 3px solid #1e293b;
+  outline-offset: 2px;
+}
+.kart-butonlar {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.kart-butonlar button {
+  margin-top: 0;
+}
+
+button.ilana-basvur {
+  background-color: transparent;
+  color: var(--ana);
+  border: 1.5px solid var(--ana);
+}
+
+button.ilana-basvur:hover {
+  background-color: var(--ana);
+  color: #ffffff;
+}
+
+#secilen-ilan:not(:empty) {
+  background-color: #ffffff;
+  border-left: 4px solid var(--ana);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  max-width: 500px;
+}
 
