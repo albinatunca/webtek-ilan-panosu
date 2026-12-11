@@ -12,7 +12,7 @@
 - **Adım 4:** CSS Grid (`repeat(auto-fit, minmax(260px, 1fr))`) kullanılarak mobil cihazlarda tek sütun, geniş ekranlarda çok sütunlu duyarlı kart ızgarası tasarlandı.
 - **Adım 5:** `fetch` ve `async/await` kullanılarak `ilanlar.json` dosyasındaki veriler okundu, hata yönetimi eklendi ve 2 yeni ilan eklenerek kartlar dinamik olarak oluşturuldu.
 - **Adım 6:** Alan (`#alan`) ve metin araması (`#arama`) birlikte çalışacak şekilde `filter` ile süzgeç yapısı kuruldu.
-- **Adım 7:** Kartlara `Listeme ekle` / `Listemden çıkar` düğmesi eklendi, seçilen ilanların numaraları `localStorage` üzerinde `basvuracaklarim` anahtarıyla kalıcı hâle getirildi ve sayaç (`#liste-sayisi`) eklendi.
+- **Adım 7 ve Ek Özellikler:** Kartlara `Listeme ekle` / `Listemden çıkar` düğmesi eklendi, seçilen ilanların numaraları `localStorage` üzerinde `basvuracaklarim` anahtarıyla kalıcı hâle getirildi ve sayaç (`#liste-sayisi`) eklendi. Ayrıca sayaca tıklandığında yalnızca kaydedilen ilanları süzme ve kartlardaki `Başvur` düğmesiyle ilanı doğrudan başvuru formuna aktarma özellikleri eklendi.
 - **Adım 8:** Veri çekme işlemi `veri.js` dosyasına ayrılarak ES modülü (`type="module"`, `import` / `export`) yapısına geçildi.
 
 ## Yapay Zekâ Kullanımı
