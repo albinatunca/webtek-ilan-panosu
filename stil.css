@@ -162,4 +162,29 @@ footer {
   outline: 3px solid var(--ana);
   outline-offset: 2px;
 }
+.bolum-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#liste-sayisi {
+  background-color: var(--ana);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+button.basvur {
+  margin-top: 12px;
+  align-self: flex-start;
+}
+
+button.basvur.listede {
+  background-color: #475569;
+}
 

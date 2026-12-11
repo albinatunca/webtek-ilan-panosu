@@ -1,22 +1,35 @@
+import { ilanlariGetir } from "./veri.js";
+
 const ADRES = "ilanlar.json";
+const DEPO_ANAHTARI = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let basvuracaklarim = [];
+
+function listeyiYukle() {
+  try {
+    const kayitli = localStorage.getItem(DEPO_ANAHTARI);
+    const parsed = kayitli ? JSON.parse(kayitli) : [];
+    basvuracaklarim = Array.isArray(parsed) ? parsed.map(Number) : [];
+  } catch {
+    basvuracaklarim = [];
+  }
+}
+
+function listeyiKaydet() {
+  localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(basvuracaklarim));
+}
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
 
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
   $("#durum").textContent = mesaj;
-}
-
-function ilanaBasvur(ilan) {
-  $("#ilan-id").value = ilan.id;
-  $("#ilgi-alani").value = ilan.alan;
-  $("#secilen-ilan").textContent = `Seçilen ilan: ${ilan.pozisyon} (${ilan.firma})`;
-  $("#basvuru-ileti").textContent = "";
-  $("#basvuru-bolumu").scrollIntoView({ behavior: "smooth" });
-  $("#ad-soyad").focus();
 }
 
 function kart(ilan) {
@@ -37,11 +50,12 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
+  const listedeMi = basvuracaklarim.includes(Number(ilan.id));
   const buton = document.createElement("button");
   buton.type = "button";
-  buton.className = "basvur-btn";
-  buton.textContent = "Bu İlana Başvur";
-  buton.addEventListener("click", () => ilanaBasvur(ilan));
+  buton.className = "basvur";
+  buton.textContent = listedeMi ? "Listemden çıkar" : "Listeme ekle";
+  if (listedeMi) buton.classList.add("listede");
 
   li.append(baslik, firma, bilgi, aciklama, buton);
   return li;
@@ -55,38 +69,51 @@ function ciz(liste) {
 
 function suz() {
   const secilenAlan = $("#alan").value;
-  const secilenTur = $("#tur").value;
-  const aranan = $("#ara").value.trim().toLocaleLowerCase("tr");
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
 
   const sonuc = ilanlar.filter((ilan) => {
     const alanUygun = !secilenAlan || ilan.alan === secilenAlan;
-    const turUygun = !secilenTur || ilan.tur === secilenTur;
     const metinUygun = !aranan ||
       ilan.pozisyon.toLocaleLowerCase("tr").includes(aranan) ||
       ilan.firma.toLocaleLowerCase("tr").includes(aranan);
 
-    return alanUygun && turUygun && metinUygun;
+    return alanUygun && metinUygun;
   });
 
   ciz(sonuc);
 }
 
+$("#ilanlar").addEventListener("click", (olay) => {
+  const buton = olay.target.closest("button.basvur");
+  if (!buton) return;
+
+  const li = buton.closest("li.kart");
+  const id = Number(li.dataset.id);
+
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter((item) => item !== id);
+  } else {
+    basvuracaklarim.push(id);
+  }
+
+  listeyiKaydet();
+  sayaciGuncelle();
+  suz();
+});
+
 async function baslat() {
+  listeyiYukle();
+  sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-    const yanit = await fetch(ADRES);
-    if (!yanit.ok) {
-      throw new Error("HTTP " + yanit.status);
-    }
-    ilanlar = await yanit.json();
-    ciz(ilanlar);
+    ilanlar = await ilanlariGetir(ADRES);
+    suz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
 
 $("#alan").addEventListener("change", suz);
-$("#tur").addEventListener("change", suz);
-$("#ara").addEventListener("input", suz);
+$("#arama").addEventListener("input", suz);
 
 baslat();
